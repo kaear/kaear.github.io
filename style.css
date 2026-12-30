@@ -1,0 +1,113 @@
+/* ===================== PAINTS =====================
+   Swap any #code. Search "color picker" online to find new ones. */
+:root {
+  --ink:    #3a291c;  /* words */
+  --paper:  #fbf3df;  /* cards */
+  --sky:    #e8cd96;  /* top of the page, Chapter 2 */
+  --hill:   #b3b078;  /* hills, Chapter 1 */
+  --pink:   #dcae98;  /* Chapter 3 */
+  --berry:  #8c3a36;  /* buttons */
+  --leaf:   #59652f;  /* dashed borders */
+  --sea:    #2b6675;  /* Chapter 4 */
+  --grass:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 48'%3E%3Cpath d='M0 48V40H150V48zM138 46C138 32 141 23 147 12C147 24 150 32 150 46zM0 46C0 36 1 30 3 20C5 30 8 36 8 46zM1 46C1 30 2 23 4 16C6 26 13 33 13 46zM9 46C9 24 16 15 22 5C24 19 22 28 22 46zM19 46C19 32 20 26 20 20C22 28 30 34 30 46zM27 46C27 27 34 18 40 10C42 22 39 30 39 46zM36 46C36 23 34 12 33 2C35 17 48 27 48 46zM45 46C45 31 50 24 54 18C56 27 56 34 56 46zM53 46C53 26 58 16 64 7C66 20 66 29 66 46zM63 46C63 33 62 28 62 22C64 30 74 35 74 46zM71 46C71 22 74 12 76 1C78 16 83 27 83 46zM80 46C80 28 86 21 91 13C93 24 92 32 92 46zM89 46C89 25 88 16 86 6C88 19 101 29 101 46zM98 46C98 32 102 26 106 20C108 28 109 34 109 46zM106 46C106 24 112 13 118 3C120 17 119 28 119 46zM116 46C116 30 116 22 115 15C117 25 127 32 127 46zM124 46C124 26 129 17 134 8C136 21 136 30 136 46zM133 46C133 31 138 24 143 18C145 27 146 34 146 46z'/%3E%3C/svg%3E");  /* the shape of the grass blades (a tiny drawing that repeats) */
+  --glow:   #ffe680;  /* the light that follows your cursor */
+  --title-font: "IM Fell English", Georgia, serif;
+  --word-font:  Alegreya, Georgia, serif;
+}
+
+
+/* the shapes */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sea); color: var(--ink); color-scheme: light; font: 19px/1.5 var(--word-font); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--title-font); line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7.4vw, 88px); font-weight: 400; }
+h2 { font-size: clamp(36px, 5.5vw, 54px); font-weight: 400; }
+h3 { font-size: 28px; font-weight: 400; }
+p  { margin: 10px 0 0; max-width: 60ch; }
+a:focus-visible, button:focus-visible { outline: 4px solid var(--berry); outline-offset: 3px; }
+
+/* adding texture: linen */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #3a291c12 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #3a291c12 0 1px, #0000 1px 3px); }
+
+/* the cover: the cartoon covers the picture */
+header { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(860px, 75vw, 1200px); padding: clamp(22px, 3.4vw, 52px) max(3vw, 16px) 0; overflow: hidden; }
+.hello { margin-left: 52%; }
+.hello h1 { font-size: clamp(42px, 6vw, 96px); }
+.hello p { font-size: clamp(19px, 1.75vw, 23px); max-width: 38ch; }
+.bunny { display: block; width: clamp(190px, 23vw, 330px); margin: auto 0 0 24%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.patch { display: block; position: relative; aspect-ratio: 400 / 350; }  /* where the bunnies sit */
+.patch img { position: absolute; transform-origin: 50% 90%; }
+.patch::before { content: ""; position: absolute; left: 1%; bottom: 0; width: 98%; height: 10%; border-radius: 50%; background: var(--leaf); }  /* the grass under them */
+.bubble { display: block; width: max-content; max-width: min(72vw, 420px); background: var(--paper); border-radius: 22px; padding: 10px 18px; margin-bottom: 4px; font: 20px/1.25 var(--title-font); }
+.hop { animation: hop .5s; }
+@keyframes hop { 40% { transform: translateY(-34px) scaleY(1.05); } 80% { transform: scaleY(.95); } }
+@media (max-width: 1000px) { .hello { margin-left: 39%; } }
+@media (max-width: 640px) { .hello { margin-left: 0; } .bunny { margin-left: 2%; width: 46vw; } }
+
+/* the cartoon and the photo use the SAME size and spot, so they line up perfectly */
+.view { position: absolute; inset: 0; container-type: size; }
+.scene { position: absolute; width: max(100cqw, 133.4cqh); aspect-ratio: 4 / 3; left: 80%; top: 60%; transform: translate(-80%, -60%); }
+.scene img { position: absolute; }  /* lets each picture be a sticker you can put anywhere */
+
+/* peeking: the real photo lies on top of the cartoon */
+.photo { pointer-events: none; opacity: 0; transition: opacity .7s .2s; mask: radial-gradient(circle 200px at var(--x) var(--y), #000 60%, #0000); }
+.photo.on { opacity: 1; transition: opacity .2s; }
+.hello, nav, .bunny { position: relative; z-index: 1; }  /* words and bunnies stay in front of the photo */
+.hello { text-shadow: 0 0 3px #dfe6ee, 0 0 5px #dfe6ee, 0 0 9px #dfe6ee, 0 0 16px #dfe6ee, 0 0 26px #dfe6ee; }
+.hello .hint { font-size: 18px; font-style: italic; }
+
+/* chapter buttons: little pages in a row */
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 14px 0 58px; }
+nav a { flex: 0 1 160px; padding: 14px; border-radius: 6px; background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; font: 24px/1.2 var(--title-font); outline: 2px dashed var(--leaf); outline-offset: -7px; box-shadow: 0 4px 0 #3a291c30; }
+nav a:hover { background: var(--pink); }
+nav small, .chapter { display: block; font: italic 18px/1.4 var(--word-font); }
+@media (max-width: 500px) { nav a { flex-basis: 45%; } }
+
+/* FOLLOW: after you scroll, the buttons get small, move to the top right and stay there */
+nav.follow { position: fixed; top: 12px; right: 16px; width: auto; margin: 0; padding: 0; gap: 8px; flex-wrap: nowrap; z-index: 5; animation: drop .35s; }
+nav.follow a { flex: none; padding: 8px 16px; font-size: 20px; outline-offset: -4px; }
+nav.follow a.here { background: var(--berry); color: #fff; }  /* the chapter you are reading */
+nav.follow small { display: none; }
+@keyframes drop { from { transform: translateY(-70px); } }
+@media (max-width: 640px) { nav.follow { right: 8px; gap: 5px; } nav.follow a { padding: 8px 10px; font-size: 17px; } }
+
+/* chapters: each has grass along the top, and the colors take turns */
+section { --bg: var(--hill); position: relative; background: var(--bg); padding: 56px max(5vw, 16px) 92px; }
+section:nth-child(4n+2) { --bg: var(--sky); }
+section:nth-child(4n+3) { --bg: var(--pink); }
+section:nth-child(4n+3) { background: linear-gradient(90deg, #fbf3df55 50%, #0000 50%) 0 0 / 44px, linear-gradient(#fbf3df55 50%, #0000 50%) 0 0 / 44px 44px, var(--bg); }  /* gingham */
+section:nth-child(4n+4) { --bg: var(--sea); color: #fff; }
+section::before { content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 48px; background: var(--bg); mask: var(--grass) 0 0 / 150px 48px repeat-x; }  /* grass on top of each chapter */
+section > * { max-width: 1240px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.top > div { flex: 1 1 320px; }
+.top > .pic { flex: 0 1 430px; margin: 0; }
+.chapter { margin: 0; }
+.next { margin-top: 52px; text-align: center; font: italic clamp(24px, 3.4vw, 34px)/1.25 var(--title-font); }
+
+/* GLOW: a soft round light. The robot moves it to your cursor. */
+.glow { position: fixed; left: -170px; top: -170px; width: 340px; height: 340px; background: radial-gradient(circle, var(--glow), #0000 68%); opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 1; mix-blend-mode: overlay; }
+
+/* the small bunny that walks along the bottom while you scroll */
+.walker { position: fixed; left: 0; bottom: 2px; width: 62px; z-index: 2; pointer-events: none; }
+
+/* cards: two side by side on a laptop, one at a time on a phone */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 26px; margin-top: 34px; }
+.card { background: var(--paper); color: var(--ink); border-radius: 8px; padding: 34px 30px 30px; outline: 2px dashed var(--leaf); outline-offset: -12px; box-shadow: 0 7px 0 #3a291c30; }
+.card { position: relative; transform: rotate(-.5deg); }
+.card:nth-child(even) { transform: rotate(.6deg); }
+.card::before { content: ""; position: absolute; top: -12px; left: calc(50% - 52px); width: 104px; height: 26px; background: repeating-linear-gradient(90deg, #0000 0 8px, #fbf3df70 8px 16px), var(--pink); transform: rotate(-2deg); }  /* tape */
+.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+/* little things inside sections and cards */
+.pic { display: block; width: 100%; height: 170px; object-fit: contain; border-radius: 16px; margin-bottom: 14px; }
+.top .pic { height: auto; }
+.when { font-weight: 700; color: var(--berry); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag { background: #59652f26; border-radius: 9px; padding: 2px 10px; font-size: 16px; }
+.link { background: var(--berry); color: #fff; border-radius: 14px; padding: 10px 18px; font-weight: 700; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
