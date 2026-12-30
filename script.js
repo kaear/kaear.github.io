@@ -62,7 +62,7 @@ if (typeof me === "undefined") {
     buttons.classList.toggle("follow", follow);
     [...buttons.children].forEach((a, i) => {   // color the chapter being read
       const box = find("chapter" + (i + 1)).getBoundingClientRect();
-      a.classList.toggle("here", box.top < innerHeight / 2 && box.bottom >= innerHeight / 2);
+      a.classList.toggle("here", box.top < innerHeight * .6 && box.bottom >= innerHeight * .6);
     });
 
     const far = scrollY / (document.documentElement.scrollHeight - innerHeight);

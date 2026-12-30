@@ -4,7 +4,7 @@ const me = {
   hello: `Hi I'm Kay!`,
   intro: `I'm a computer science student at UC Irvine specializing in intelligent systems. I like art and want to write code that helps people.`,
 
-  hint: `Psst: move your mouse over this page, or press and hold on a phone. A photo I took is hiding underneath`,
+  hint: `Psst: move your mouse over this page, or press and hold on a phone. A photo I took is hiding underneath.`,
 
   // The big bunny tells a story, one line per tap
   bunnySays: [
